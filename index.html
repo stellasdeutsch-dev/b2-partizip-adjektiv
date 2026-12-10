@@ -26,8 +26,8 @@
   --bg:#1E1712;--bg2:#2A2019;--bg3:#3B2E24;--film:#120D0A;
   --paper:#F3EAD9;--paper2:#EADDC4;--paper3:#DCC9A8;
   --ink:#1E1712;--mute:#6B5848;--dim:#BCAA92;
-  --or:#E8641B;--or2:#F27A35;--ord:#B24A0E;
-  --tl:#2A9D8F;--tl2:#35B3A4;--tld:#1C7469;
+  --or:#E8641B;--or2:#F27A35;--ord:#9E420B;
+  --tl:#2A9D8F;--tl2:#35B3A4;--tld:#186A60;
   --f-d:'Unbounded',system-ui,sans-serif;--f-b:'Golos Text',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --gut:18px;--max:1120px;
   --perf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Crect x='5' y='5' width='14' height='10' rx='2.5' fill='%23F3EAD9' fill-opacity='.9'/%3E%3C/svg%3E");
@@ -39,6 +39,11 @@ main{overflow-x:clip;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 h1,h2,h3,h4{font-family:var(--f-d);font-weight:700;line-height:1.1;margin:0;text-transform:none;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit;text-decoration:none}
+::selection{background:var(--or);color:var(--ink)}
+html{scrollbar-color:var(--bg3) var(--film);accent-color:var(--or);caret-color:var(--or)}
+:focus-visible{outline:2.5px solid var(--or);outline-offset:3px;border-radius:6px}
+.pp :focus-visible{outline-color:var(--ord)}
+.mono,.tc,.hud b,.clip-h,.sb-h,.score,.cnt,.qn,.exn,#ttc{font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;cursor:pointer}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:-.14em}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
@@ -72,6 +77,7 @@ section{padding:76px 0;position:relative;scroll-margin-top:58px}
 /* rec + timecode */
 .rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);flex:none;animation:blink 1s steps(2,start) infinite}
 @keyframes blink{50%{opacity:.15}}
+.rec.still{animation:none}
 .hud{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;font:600 11px/1 var(--f-m);color:var(--paper);z-index:2}
 .hud .sq{width:10px;height:10px;background:var(--tl);border-radius:2px}
 .stamp{position:absolute;right:8px;bottom:8px;z-index:2;font:700 11px/1 var(--f-m);letter-spacing:.06em;color:var(--ink);background:var(--tl);padding:5px 7px;border-radius:4px;rotate:4deg}
@@ -80,6 +86,7 @@ section{padding:76px 0;position:relative;scroll-margin-top:58px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:10px;border:2px solid currentColor;background:transparent;font:600 16px/1 var(--f-b);text-align:center;transition:background-color .2s,color .2s,border-color .2s,translate .2s}
 .btn:hover{translate:0 -2px}
+.btn:active,.key:active,.qo button:active:not(:disabled),.exb:active{translate:0 1px;scale:.98}
 .btn .ic{font-size:18px}
 .btn.or{background:var(--or);border-color:var(--or);color:var(--ink)}
 .btn.or:hover{background:var(--or2);border-color:var(--or2)}
@@ -104,12 +111,12 @@ section{padding:76px 0;position:relative;scroll-margin-top:58px}
 .sw2 button:hover{color:var(--paper)}
 .sw2 button[aria-pressed=true]{color:var(--ink)}
 .sw2 button .sq{width:10px;height:10px;border-radius:2px;background:currentColor}
-.sw2 button .rec{background:currentColor}
+.sw2 button .rec{background:currentColor;animation:none}
 
 /* speaker */
-.say{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);flex:none;transition:scale .15s,background-color .2s}
+.say{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);flex:none;transition:scale .15s,background-color .2s}
 .say:hover{scale:1.1;background:var(--or)}
-.say svg{width:14px;height:14px}
+.say svg{width:16px;height:16px}
 .pp .say{background:var(--ink);color:var(--paper)}
 .pp .say:hover{background:var(--ord)}
 .say.on{background:var(--or);color:var(--ink)}
@@ -140,7 +147,7 @@ section{padding:76px 0;position:relative;scroll-margin-top:58px}
 .brand img{width:28px;height:28px;border-radius:7px}
 .ttc{display:none;align-items:center;gap:8px;font:600 13px/1 var(--f-m);color:var(--dim)}
 @media (min-width:600px){.ttc{display:flex}}
-.top .key{min-height:40px}
+.top .key{min-height:44px}
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
 
 /* ---------- hero ---------- */
@@ -338,10 +345,10 @@ details.more .in{padding:0 16px 16px;display:grid;gap:10px}
 @media (min-width:700px){.who{grid-template-columns:1fr 1fr}}
 .wf{position:relative;aspect-ratio:16/9;border-radius:5px;background:var(--film);overflow:hidden;display:grid;place-items:center}
 .wf .big{font-size:64px;color:var(--paper)}
-.wf .train{animation:arrive 3s cubic-bezier(.2,.8,.2,1) infinite}
-@keyframes arrive{0%{transform:translateX(-140%)}45%,100%{transform:none}}
-.wf .hand{position:absolute;right:20%;bottom:18%;font-size:34px;color:var(--tl);animation:poke 3s ease-in-out infinite}
-@keyframes poke{0%,30%{transform:translate(24px,18px)}55%,100%{transform:none}}
+.wf .train{animation:arrive 1.6s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes arrive{from{transform:translateX(-140%)}to{transform:none}}
+.wf .hand{position:absolute;right:20%;bottom:18%;font-size:34px;color:var(--tl);animation:poke 1.4s ease-in-out .6s both}
+@keyframes poke{from{transform:translate(24px,18px)}to{transform:none}}
 .wcap{margin-top:10px;display:grid;gap:4px}
 .wcap .de{font-size:18px}
 .wcap small{color:var(--dim);font-size:15px}
@@ -422,7 +429,7 @@ details.more .in{padding:0 16px 16px;display:grid;gap:10px}
 .exi.no .exin{border-color:var(--ord)}
 .exh{font-size:14.5px;color:var(--mute);margin-top:2px}
 .exa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.exa .key{min-height:40px;font-size:12.5px}
+.exa .key{min-height:44px;font-size:12.5px}
 .exr{margin-top:10px;font-size:15.5px;display:none;gap:10px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--paper)}
 .exr.on{display:flex}
 .exr .ic{font-size:20px;margin-top:1px;color:var(--tld)}
@@ -577,7 +584,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/logo.webp" alt="" width="28" height="28">stellas</a>
-    <span class="ttc" aria-hidden="true"><i class="rec"></i><span id="ttc">00:00:00:00</span></span>
+    <span class="ttc" aria-hidden="true"><i class="rec still"></i><span id="ttc">00:00:00:00</span></span>
     <a class="key" href="#quiz"><svg class="ic"><use href="#i-trophy"/></svg>Тест</a>
   </div>
   <div class="prog" id="prog"></div>
@@ -912,7 +919,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <article class="card rv">
         <h3><svg class="ic"><use href="#i-eye"/></svg>Кто действовал?</h3>
         <p>Один вопрос решает, активное значение у Partizip II или пассивное.</p>
-        <div class="who">
+        <div class="who paused">
           <div>
             <div class="wf"><svg class="ic big train"><use href="#i-train-front"/></svg></div>
             <div class="wcap"><span class="de" lang="de" data-say="der angekommene Zug">der angekommen<i class="e b">e</i> Zug</span><small>прибывший поезд. Прибыл сам.</small><span class="badge a">активное</span></div>
